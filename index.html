@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. William Rocha – Fisioterapeuta</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700;900&family=Barlow+Condensed:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep: #0a1a4a;
+    --blue-mid: #1a3a8a;
+    --blue-light: #2255cc;
+    --green: #22cc66;
+    --green-dark: #18a050;
+    --green-teal: #00e5a0;
+    --white: #ffffff;
+    --off-white: #e8f0ff;
+    --gray: #8899cc;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--blue-deep);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(10,26,74,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(34,204,102,0.15);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--green); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--off-white);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green);
+    color: var(--blue-deep);
+    border: none;
+    padding: 10px 22px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+    transition: background .2s, transform .15s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--green-teal); transform: scale(1.04); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(26,58,138,0.7) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 10% 80%, rgba(0,229,160,0.08) 0%, transparent 60%),
+      linear-gradient(135deg, #040d2e 0%, #0a1a4a 50%, #0e2260 100%);
+  }
+
+  /* diagonal green wave */
+  .hero-wave {
+    position: absolute; top: -20%; left: -5%; width: 55%; height: 80%;
+    background: linear-gradient(160deg, #18a050 0%, #22cc66 40%, #00e5a0 100%);
+    clip-path: polygon(0 0, 70% 0, 45% 100%, 0 100%);
+    opacity: 0.15;
+  }
+
+  /* grid texture */
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(34,85,204,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,85,204,0.08) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  /* animated ring */
+  .hero-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(34,204,102,0.12);
+    animation: pulse-ring 4s ease-in-out infinite;
+  }
+  .hero-ring:nth-child(1) { width: 500px; height: 500px; right: -80px; bottom: -80px; }
+  .hero-ring:nth-child(2) { width: 700px; height: 700px; right: -180px; bottom: -180px; animation-delay: 1s; }
+  .hero-ring:nth-child(3) { width: 900px; height: 900px; right: -280px; bottom: -280px; animation-delay: 2s; }
+  @keyframes pulse-ring {
+    0%,100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.02); }
+  }
+
+  .hero-left {
+    position: relative; z-index: 2;
+    padding: 60px 5% 60px 8%;
+    display: flex; flex-direction: column; gap: 28px;
+    animation: slide-up .9s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(34,204,102,0.12);
+    border: 1px solid rgba(34,204,102,0.3);
+    padding: 6px 16px;
+    clip-path: polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%);
+    width: fit-content;
+  }
+  .hero-tag span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .hero-tag .dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    line-height: .92;
+    letter-spacing: 2px;
+  }
+  .hero-title .pre { font-size: 1.4rem; color: var(--gray); letter-spacing: 6px; }
+  .hero-title .name { font-size: clamp(4rem, 7vw, 6.5rem); color: var(--white); }
+  .hero-title .surname { font-size: clamp(4rem, 7vw, 6.5rem); color: var(--green); }
+
+  .hero-subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gray);
+    border-left: 3px solid var(--green);
+    padding-left: 14px;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--off-white);
+    max-width: 480px;
+    opacity: 0.85;
+  }
+
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--green);
+    color: var(--blue-deep);
+    padding: 14px 30px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    clip-path: polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+    transition: all .2s;
+  }
+  .btn-primary:hover { background: var(--green-teal); transform: translateY(-2px); }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent;
+    color: var(--white);
+    padding: 13px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    clip-path: polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+    transition: all .2s;
+  }
+  .btn-secondary:hover { border-color: var(--green); color: var(--green); }
+
+  .hero-stats {
+    display: flex; gap: 32px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-item { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--green);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  /* hero right – photo placeholder with frame */
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: flex-end;
+    height: 100%;
+    animation: slide-up .9s .2s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  .photo-frame {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+  }
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(180deg, var(--green) 0%, transparent 60%);
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%);
+    opacity: 0.25;
+    pointer-events: none;
+  }
+  .photo-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 20px 60px rgba(0,0,0,0.6));
+    object-fit: cover;
+  }
+
+  /* corner accents */
+  .corner { position: absolute; width: 40px; height: 40px; }
+  .corner-tl { top: -2px; left: -2px; border-top: 3px solid var(--green); border-left: 3px solid var(--green); }
+  .corner-tr { top: -2px; right: -2px; border-top: 3px solid var(--green); border-right: 3px solid var(--green); }
+  .corner-bl { bottom: -2px; left: -2px; border-bottom: 3px solid var(--green); border-left: 3px solid var(--green); }
+  .corner-br { bottom: -2px; right: -2px; border-bottom: 3px solid var(--green); border-right: 3px solid var(--green); }
+
+  /* ── SPECIALTIES ── */
+  #especialidades {
+    padding: 100px 8%;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #0a1a4a 0%, #060e2e 100%);
+  }
+
+  .section-header {
+    display: flex; flex-direction: column; gap: 10px;
+    margin-bottom: 60px;
+  }
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+  .section-line {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--green), transparent);
+    margin-top: 4px;
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .spec-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(34,204,102,0.1);
+    padding: 32px 24px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+    transition: all .3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .spec-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--green), var(--green-teal));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s;
+  }
+  .spec-card:hover {
+    background: rgba(34,204,102,0.06);
+    border-color: rgba(34,204,102,0.35);
+    transform: translateY(-4px);
+  }
+  .spec-card:hover::before { transform: scaleX(1); }
+
+  .spec-icon {
+    width: 44px; height: 44px;
+    background: rgba(34,204,102,0.12);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+  }
+  .spec-icon svg { width: 22px; height: 22px; }
+
+  .spec-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--white);
+  }
+
+  /* ── ABOUT ── */
+  #sobre {
+    padding: 100px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background: #060e2e;
+    position: relative;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+  .about-badge {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    background: var(--green);
+    color: var(--blue-deep);
+    padding: 24px;
+    text-align: center;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    z-index: 2;
+  }
+  .about-badge .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    line-height: 1;
+    display: block;
+  }
+  .about-badge .txt {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .about-bg-box {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, rgba(26,58,138,0.4), rgba(34,204,102,0.08));
+    border: 1px solid rgba(34,204,102,0.15);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-bg-box::after {
+    content: 'DR. WILLIAM\AROCHA';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: 8px;
+    text-align: center;
+    white-space: pre;
+    pointer-events: none;
+  }
+
+  .about-text { display: flex; flex-direction: column; gap: 24px; }
+  .about-text p {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(232,240,255,0.8);
+  }
+
+  .credential-list { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+  .credential {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(34,204,102,0.1);
+    border-left: 3px solid var(--green);
+  }
+  .credential svg { flex-shrink: 0; }
+  .credential span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── SERVICES LIST ── */
+  #tratamentos {
+    padding: 100px 8%;
+    background: linear-gradient(180deg, #060e2e 0%, #0a1a4a 100%);
+  }
+
+  .treatment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 50px;
+  }
+
+  .treatment-item {
+    display: flex; align-items: center; gap: 18px;
+    padding: 22px 28px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(34,204,102,0.1);
+    transition: all .25s;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  }
+  .treatment-item:hover {
+    background: rgba(34,204,102,0.06);
+    border-color: rgba(34,204,102,0.4);
+    transform: translateX(6px);
+  }
+
+  .treatment-check {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: rgba(34,204,102,0.12);
+    border: 1px solid var(--green);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 2px;
+  }
+
+  .treatment-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* ── PROCESS ── */
+  #processo {
+    padding: 100px 8%;
+    background: #060e2e;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 36px; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+  }
+
+  .step {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 16px;
+    padding: 32px 20px;
+  }
+
+  .step-num {
+    width: 72px; height: 72px;
+    background: var(--blue-deep);
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--green);
+    position: relative;
+    z-index: 1;
+    transition: all .3s;
+  }
+  .step:hover .step-num {
+    background: var(--green);
+    color: var(--blue-deep);
+    transform: scale(1.1);
+  }
+
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .step-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--gray);
+  }
+
+  /* ── CTA BANNER ── */
+  #cta {
+    padding: 80px 8%;
+    background: linear-gradient(135deg, #0d2a60 0%, #0a1a4a 50%, #092040 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  #cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 50% 120% at 0% 50%, rgba(34,204,102,0.1), transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta-text { display: flex; flex-direction: column; gap: 12px; }
+  .cta-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+  .cta-text h2 span { color: var(--green); }
+  .cta-text p {
+    font-size: 1rem;
+    color: var(--gray);
+    font-weight: 300;
+    max-width: 480px;
+  }
+
+  .cta-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+  /* ── CONTACT ── */
+  #contato {
+    padding: 100px 8%;
+    background: #040c24;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 32px; }
+
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 18px;
+  }
+  .contact-icon {
+    width: 50px; height: 50px; flex-shrink: 0;
+    background: rgba(34,204,102,0.1);
+    border: 1px solid rgba(34,204,102,0.25);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-detail { display: flex; flex-direction: column; gap: 4px; }
+  .contact-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .contact-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .contact-sub {
+    font-size: 0.85rem;
+    color: var(--gray);
+    font-weight: 300;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(34,204,102,0.15);
+    padding: 14px 18px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color .2s;
+    resize: vertical;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(136,153,204,0.5); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--green); }
+  .form-group select { cursor: pointer; }
+  .form-group select option { background: var(--blue-deep); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 8%;
+    background: #020810;
+    border-top: 1px solid rgba(34,204,102,0.1);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+  }
+  .footer-logo span { color: var(--green); }
+  .footer-text {
+    font-size: 0.82rem;
+    color: var(--gray);
+    font-weight: 300;
+  }
+  .social-links { display: flex; gap: 12px; }
+  .social-link {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(34,204,102,0.15);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    transition: all .2s;
+  }
+  .social-link:hover { background: rgba(34,204,102,0.1); border-color: var(--green); }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 30px; right: 30px; z-index: 999;
+    width: 60px; height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+    animation: wa-bounce 2s ease-in-out infinite;
+    text-decoration: none;
+    transition: transform .2s;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+  @keyframes wa-bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* ── HAMBURGER MENU ── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px; height: 40px;
+    background: none; border: none; cursor: pointer;
+    padding: 4px; z-index: 200;
+  }
+  .hamburger span {
+    display: block; width: 26px; height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all .3s ease;
+    transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(4,12,36,0.98);
+    backdrop-filter: blur(16px);
+    z-index: 150;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+  }
+  .mobile-menu.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-decoration: none;
+    padding: 16px 40px;
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid rgba(34,204,102,0.08);
+    transition: color .2s, background .2s;
+  }
+  .mobile-menu a:hover { color: var(--green); background: rgba(34,204,102,0.05); }
+  .mobile-menu .mobile-cta {
+    margin-top: 32px;
+    background: var(--green);
+    color: var(--blue-deep) !important;
+    font-size: 1.3rem !important;
+    padding: 18px 48px !important;
+    clip-path: polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+    border-bottom: none !important;
+  }
+
+  /* ── RESPONSIVE — TABLET ── */
+  @media (max-width: 1024px) {
+    .spec-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .process-steps::before { display: none; }
+    #sobre { gap: 50px; }
+    #contato { gap: 50px; }
+  }
+
+  /* ── RESPONSIVE — TABLET PORTRAIT / LARGE MOBILE ── */
+  @media (max-width: 860px) {
+    nav { padding: 14px 5%; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    #hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+      padding-top: 70px;
+      padding-bottom: 40px;
+    }
+    .hero-right { display: none; }
+    .hero-left {
+      padding: 50px 6% 50px 6%;
+      gap: 22px;
+    }
+    .hero-title .name,
+    .hero-title .surname { font-size: clamp(3.2rem, 12vw, 5rem); }
+    .hero-desc { max-width: 100%; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+
+    #especialidades,
+    #tratamentos,
+    #sobre,
+    #processo,
+    #contato { padding: 70px 6%; }
+
+    .spec-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    #sobre {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .about-badge { bottom: -16px; right: -10px; padding: 18px; }
+    .about-badge .num { font-size: 2.2rem; }
+
+    .treatment-grid { grid-template-columns: 1fr; gap: 12px; }
+    .treatment-item { padding: 18px 20px; gap: 14px; }
+
+    .process-steps { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    #cta { padding: 60px 6%; flex-direction: column; align-items: flex-start; }
+    .cta-actions { flex-direction: column; width: 100%; }
+    .cta-actions .btn-primary,
+    .cta-actions .btn-secondary { width: 100%; justify-content: center; }
+
+    #contato { grid-template-columns: 1fr; gap: 48px; }
+
+    footer { flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+    .footer-text { order: 3; }
+  }
+
+  /* ── RESPONSIVE — MOBILE ── */
+  @media (max-width: 540px) {
+    nav { padding: 12px 4%; }
+    .nav-logo { font-size: 1.2rem; letter-spacing: 2px; }
+
+    .hero-left { padding: 40px 4% 40px 4%; gap: 18px; }
+    .hero-title .pre { font-size: 1.1rem; }
+    .hero-title .name,
+    .hero-title .surname { font-size: clamp(2.8rem, 14vw, 4rem); }
+    .hero-subtitle { font-size: 0.82rem; letter-spacing: 3px; }
+    .hero-desc { font-size: 0.92rem; }
+    .hero-actions { flex-direction: column; }
+    .hero-actions .btn-primary,
+    .hero-actions .btn-secondary { width: 100%; justify-content: center; }
+    .hero-stats { gap: 16px; }
+    .stat-num { font-size: 1.7rem; }
+    .stat-label { font-size: 0.65rem; }
+
+    #especialidades,
+    #tratamentos,
+    #sobre,
+    #processo,
+    #contato { padding: 55px 4%; }
+
+    .section-title { font-size: clamp(2rem, 10vw, 3rem); }
+
+    .spec-grid { grid-template-columns: 1fr; }
+    .spec-card { padding: 24px 20px; }
+
+    .about-bg-box { aspect-ratio: 3/2; }
+    .about-bg-box::after { font-size: 3rem; }
+    .about-badge { bottom: -14px; right: -4px; padding: 14px; }
+    .about-badge .num { font-size: 1.8rem; }
+    .about-badge .txt { font-size: 0.68rem; }
+    .credential { padding: 12px 14px; gap: 10px; }
+    .credential span { font-size: 0.8rem; }
+
+    .treatment-item { padding: 15px 16px; gap: 12px; }
+    .treatment-name { font-size: 0.88rem; letter-spacing: 0.5px; }
+    .treatment-check { width: 28px; height: 28px; }
+
+    .process-steps { grid-template-columns: 1fr; gap: 12px; }
+    .step { padding: 24px 16px; gap: 12px; }
+    .step-num { width: 60px; height: 60px; font-size: 1.5rem; }
+
+    #cta { padding: 50px 4%; }
+    .cta-text h2 { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+
+    #contato { padding: 55px 4%; }
+    .form-row { grid-template-columns: 1fr; }
+    .contact-value { font-size: 1rem; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea { font-size: 16px; /* prevent iOS zoom */ padding: 13px 14px; }
+    .btn-primary, .btn-secondary { font-size: 0.88rem; padding: 13px 22px; }
+
+    footer { padding: 30px 4%; }
+    .footer-text { font-size: 0.75rem; }
+
+    .wa-float { width: 52px; height: 52px; bottom: 20px; right: 20px; }
+    .wa-float svg { width: 24px; height: 24px; }
+
+    .mobile-menu a { font-size: 2rem; padding: 14px 30px; }
+  }
+
+  /* ── RESPONSIVE — SMALL MOBILE ── */
+  @media (max-width: 360px) {
+    .hero-title .name,
+    .hero-title .surname { font-size: 2.5rem; }
+    .section-title { font-size: 1.8rem; }
+    .mobile-menu a { font-size: 1.7rem; }
+    #especialidades,
+    #tratamentos,
+    #sobre,
+    #processo,
+    #contato { padding: 45px 4%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU OVERLAY -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#especialidades" onclick="closeMenu()">Especialidades</a>
+  <a href="#tratamentos" onclick="closeMenu()">Tratamentos</a>
+  <a href="#sobre" onclick="closeMenu()">Sobre</a>
+  <a href="#contato" onclick="closeMenu()">Contato</a>
+  <a href="https://wa.me/5599991608022" class="mobile-cta" target="_blank" onclick="closeMenu()">Agendar Consulta</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DR. <span>WILLIAM</span> ROCHA</div>
+  <ul class="nav-links">
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#tratamentos">Tratamentos</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/5599991608022" class="nav-cta" target="_blank">Agendar Consulta</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-wave"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">
+      <div class="dot"></div>
+      <span>Fisioterapia Especializada</span>
+    </div>
+
+    <div class="hero-title">
+      <div class="pre">Dr.</div>
+      <div class="name">WILLIAM</div>
+      <div class="surname">ROCHA</div>
+    </div>
+
+    <div class="hero-subtitle">Fisioterapeuta · Traumato-Ortopedia e Esportiva</div>
+
+    <p class="hero-desc">
+      Especialista em reabilitação musculoesquelética e esportiva, com foco em recuperação de lesões articulares, ligamentares e musculares. Tratamento individualizado para devolver qualidade de vida e desempenho atlético.
+    </p>
+
+    <div class="hero-actions">
+      <a href="https://wa.me/5599991608022" class="btn-primary" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Agendar Agora
+      </a>
+      <a href="#especialidades" class="btn-secondary">
+        Ver Especialidades
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">+500</span>
+        <span class="stat-label">Pacientes Atendidos</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">8+</span>
+        <span class="stat-label">Anos de Experiência</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">98%</span>
+        <span class="stat-label">Satisfação</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="photo-frame">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <!-- Use the uploaded image if available -->
+      <img src="/mnt/user-data/uploads/1774920868040_image.png" alt="Dr. William Rocha" onerror="this.style.display='none'; this.parentElement.querySelector('.fallback-img').style.display='flex'">
+      <div class="fallback-img" style="display:none; width:100%; aspect-ratio:3/4; background:linear-gradient(160deg,rgba(26,58,138,0.6),rgba(34,204,102,0.08)); align-items:center; justify-content:center; flex-direction:column; gap:12px;">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(34,204,102,0.4)" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:4px;color:rgba(34,204,102,0.4)">DR. WILLIAM ROCHA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades">
+  <div class="section-header">
+    <div class="section-tag">// Áreas de Atuação</div>
+    <h2 class="section-title">ESPECIALIDADES</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="spec-grid">
+    <div class="spec-card">
+      <div class="spec-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="spec-name">Traumato-Ortopedia</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <div class="spec-name">Fisioterapia Esportiva</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="1.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      </div>
+      <div class="spec-name">Reabilitação Pós-Cirúrgica</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="1.5"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+      </div>
+      <div class="spec-name">Lesões Articulares</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRATAMENTOS -->
+<section id="tratamentos">
+  <div class="section-header">
+    <div class="section-tag">// Condições Tratadas</div>
+    <h2 class="section-title">TRATAMENTOS</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="treatment-grid">
+    <div class="treatment-item">
+      <div class="treatment-check">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <span class="treatment-name">Lesão do Ligamento Cruzado Posterior</span>
+    </div>
+    <div class="treatment-item">
+      <div class="treatment-check">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <span class="treatment-name">Lesão do Ligamento Cruzado Anterior</span>
+    </div>
+    <div class="treatment-item">
+      <div class="treatment-check">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <span class="treatment-name">Lesão Degenerativa (Artrose)</span>
+    </div>
+    <div class="treatment-item">
+      <div class="treatment-check">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <span class="treatment-name">Reabilitação de Joelhos</span>
+    </div>
+    <div class="treatment-item">
+      <div class="treatment-check">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <span class="treatment-name">Pré e Pós Operatório</span>
+    </div>
+    <div class="treatment-item">
+      <div class="treatment-check">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <span class="treatment-name">Lesões de Patelares</span>
+    </div>
+    <div class="treatment-item">
+      <div class="treatment-check">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <span class="treatment-name">Lesões de Menisco</span>
+    </div>
+    <div class="treatment-item">
+      <div class="treatment-check">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <span class="treatment-name">Lesão Muscular</span>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="about-visual">
+    <div class="about-bg-box"></div>
+    <div class="about-badge">
+      <span class="num">8+</span>
+      <span class="txt">Anos de<br>Experiência</span>
+    </div>
+  </div>
+
+  <div class="about-text">
+    <div class="section-header" style="margin-bottom:0">
+      <div class="section-tag">// Quem Sou</div>
+      <h2 class="section-title">SOBRE O<br>DOUTOR</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <p>O Dr. William Rocha é fisioterapeuta especializado em Traumato-Ortopedia e Fisioterapia Esportiva, com vasta experiência no tratamento de lesões musculoesqueléticas e reabilitação de atletas e pacientes de todas as idades.</p>
+    <p>Com abordagem científica e humanizada, o Dr. William combina técnicas avançadas de reabilitação para proporcionar recuperação eficaz, retorno seguro às atividades e melhora significativa na qualidade de vida dos seus pacientes.</p>
+
+    <div class="credential-list">
+      <div class="credential">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span>Fisioterapeuta Especialista · CREFITO</span>
+      </div>
+      <div class="credential">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span>Especialização em Traumato-Ortopedia</span>
+      </div>
+      <div class="credential">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span>Fisioterapia Esportiva de Alta Performance</span>
+      </div>
+      <div class="credential">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span>Atendimento Personalizado e Humanizado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="section-header">
+    <div class="section-tag">// Como Funciona</div>
+    <h2 class="section-title">SEU PROCESSO<br>DE RECUPERAÇÃO</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Avaliação Inicial</div>
+      <p class="step-desc">Diagnóstico funcional completo para entender a lesão e estabelecer o plano de tratamento personalizado.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Plano de Tratamento</div>
+      <p class="step-desc">Protocolo individualizado com técnicas baseadas em evidências científicas para sua condição específica.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Reabilitação Ativa</div>
+      <p class="step-desc">Sessões de fisioterapia com acompanhamento próximo, monitorando a evolução e ajustando o tratamento.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Alta e Prevenção</div>
+      <p class="step-desc">Retorno seguro às atividades com orientações para prevenção de novas lesões e manutenção da saúde.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section id="cta">
+  <div class="cta-text">
+    <h2>PRONTO PARA SE <span>RECUPERAR</span>?</h2>
+    <p>Entre em contato agora e agende sua avaliação. Cuide da sua saúde com quem entende de reabilitação.</p>
+  </div>
+  <div class="cta-actions">
+    <a href="https://wa.me/5599991608022" class="btn-primary" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp: (99) 99160-8022
+    </a>
+    <a href="#contato" class="btn-secondary">Formulário de Contato</a>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contact-info">
+    <div class="section-header" style="margin-bottom:0">
+      <div class="section-tag">// Fale Comigo</div>
+      <h2 class="section-title">ENTRE EM<br>CONTATO</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.47 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012.38 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-label">WhatsApp / Telefone</span>
+        <span class="contact-value">(99) 99160-8022</span>
+        <span class="contact-sub">Disponível via WhatsApp</span>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-label">Instagram</span>
+        <span class="contact-value">@drwilliamrocha</span>
+        <span class="contact-sub">Siga para dicas e conteúdo</span>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-label">Horário de Atendimento</span>
+        <span class="contact-value">Seg–Sex: 7h às 19h</span>
+        <span class="contact-sub">Sábados: 7h às 12h</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nome Completo</label>
+        <input type="text" placeholder="Seu nome">
+      </div>
+      <div class="form-group">
+        <label>Telefone / WhatsApp</label>
+        <input type="tel" placeholder="(99) 9 9999-9999">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>E-mail</label>
+      <input type="email" placeholder="seu@email.com">
+    </div>
+    <div class="form-group">
+      <label>Condição / Lesão</label>
+      <select>
+        <option value="" disabled selected>Selecione o tipo de lesão</option>
+        <option>Ligamento Cruzado Anterior (LCA)</option>
+        <option>Ligamento Cruzado Posterior (LCP)</option>
+        <option>Lesão de Menisco</option>
+        <option>Artrose / Degenerativa</option>
+        <option>Lesão Patelar</option>
+        <option>Lesão Muscular</option>
+        <option>Pré / Pós Operatório</option>
+        <option>Outro</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Mensagem</label>
+      <textarea rows="4" placeholder="Descreva brevemente sua condição ou dúvida..."></textarea>
+    </div>
+    <button type="button" onclick="sendWhatsApp()" class="btn-primary" style="align-self:flex-start; border:none; cursor:pointer;">
+      Enviar pelo WhatsApp
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">DR. <span>WILLIAM</span> ROCHA</div>
+  <p class="footer-text">Fisioterapeuta · Traumato-Ortopedia e Esportiva · CREFITO</p>
+  <div class="social-links">
+    <a href="https://wa.me/5599991608022" class="social-link" target="_blank" title="WhatsApp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#22cc66"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+    <a href="https://instagram.com/drwilliamrocha" class="social-link" target="_blank" title="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22cc66" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/5599991608022" class="wa-float" target="_blank" title="Fale no WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // ── MOBILE MENU ──
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('hamburger');
+    const isOpen = menu.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    menu.style.display = isOpen ? 'flex' : 'none';
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    // force reflow for transition
+    if (isOpen) { menu.offsetHeight; menu.style.opacity = '1'; }
+  }
+  function closeMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('hamburger');
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+    menu.style.opacity = '0';
+    document.body.style.overflow = '';
+    setTimeout(() => { if (!menu.classList.contains('open')) menu.style.display = 'none'; }, 300);
+  }
+
+  // smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.spec-card, .treatment-item, .step, .credential').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+
+  // WhatsApp form submit
+  function sendWhatsApp() {
+    const name = document.querySelector('input[type=text]').value || 'Sem nome';
+    const phone = document.querySelector('input[type=tel]').value || '';
+    const email = document.querySelector('input[type=email]').value || '';
+    const condition = document.querySelector('select').value || 'Não informado';
+    const msg = document.querySelector('textarea').value || '';
+
+    const text = encodeURIComponent(
+      `Olá Dr. William! Gostaria de agendar uma consulta.\n\n` +
+      `*Nome:* ${name}\n` +
+      `*Telefone:* ${phone}\n` +
+      `*E-mail:* ${email}\n` +
+      `*Condição:* ${condition}\n` +
+      `*Mensagem:* ${msg}`
+    );
+    window.open(`https://wa.me/5599991608022?text=${text}`, '_blank');
+  }
+</script>
+</body>
+</html>
